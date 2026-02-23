@@ -154,6 +154,8 @@ auto-generate ResourceClaims for Pods.
 
 #### Use cases for ResourceClaims and ResourceClaimTemplates {#when-to-use-rc-rct}
 
+TODO: describe hybrid sharing with PodGroup ResourceClaimTemplates.
+
 The method that you use depends on your requirements, as follows:
 
 * **ResourceClaim**: you want multiple Pods to share access to specific
