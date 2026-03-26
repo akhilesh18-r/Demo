@@ -17,9 +17,15 @@ description: >
 
 <!-- body -->
 
-## ورژن های قابل پشتیبانی شده
+## نسخه‌های پشتیبانی‌شده
 
-نسخه‌های کوبرنتیز به صورت  **x.y.z** بیان می‌شوند، که در آن **x** نسخه اصلی (major)، **y** نسخه فرعی (minor) و **z** نسخه (patch)وصله است، مطابق با اصطلاحات [Semantic Versioning](https://semver.org/).
+نسخه‌های کوبرنتیز به صورت **x.y.z** نمایش داده می‌شوند، که در آن:
+
+- **x** نسخه اصلی (major)
+- **y** نسخه فرعی (minor)
+- **z** نسخه پچ (patch)
+
+این ساختار مطابق با استاندارد [Semantic Versioning](https://semver.org/) است.
 برای اطلاعات بیشتر، به [نسخه‌بندی انتشار کوبرنتیز](https://git.k8s.io/sig-release/release-engineering/versioning.md#kubernetes-release-versioning) مراجعه کنید.
 
 
@@ -37,7 +43,7 @@ description: >
 
 ### kube-apiserver
 
-در [خوشه های مقیاس پذیر](/docs/setup/production-environment/tools/kubeadm/high-availability/)، جدیدترین و قدیمی‌ترین نمونه‌های  `kube-apiserver`  باید حداکثر یک نسخه فرعی (minor) اختلاف داشته باشند.
+در [کلاستر های مقیاس پذیر](/docs/setup/production-environment/tools/kubeadm/high-availability/)، جدیدترین و قدیمی‌ترین نمونه‌های  `kube-apiserver`  باید حداکثر یک نسخه فرعی (minor) اختلاف داشته باشند.
 
  مثال:
 
@@ -56,9 +62,8 @@ description: >
   **{{< skew currentVersionAddMinor -2 >}}**, و **{{< skew currentVersionAddMinor -3 >}}**
 
 {{< note >}}
-اگر اختلاف نسخه (version skew) بین نمونه‌های `kube-apiserver` در یک HA cluster وجود داشته باشد، این موضوع دامنه نسخه‌های مجاز برای `kubelet` را محدود می‌کند.
+اگر اختلاف نسخه (version skew) بین نمونه‌های `kube-apiserver` در یک کلاستر HAوجود داشته باشد، این موضوع دامنه نسخه‌های مجاز برای `kubelet` را محدود می‌کند.
 {{</ note >}}
-اگر نسخه skew بین 
 مثال:
 
 * نمونه‌های `kube-apiserver` در نسخه‌های **{{< skew currentVersion >}}** و **{{< skew currentVersionAddMinor -1 >}}** قرار دارند.
@@ -79,7 +84,7 @@ description: >
   **{{< skew currentVersionAddMinor -2 >}}**, و **{{< skew currentVersionAddMinor -3 >}}**
 
 {{< note >}}
-اگر اختلاف نسخه (version skew) بین نمونه‌های `kube-apiserver` در یک HA cluster وجود داشته باشد، این موضوع دامنه نسخه‌های مجاز برای `kube-proxy` را محدود می‌کند.
+اگر اختلاف نسخه (version skew) بین نمونه‌های `kube-apiserver` در یک کلاستر HA وجود داشته باشد، این موضوع دامنه نسخه‌های مجاز برای `kube-proxy` را محدود می‌کند.
 {{</ note >}}
 
 مثال:
@@ -99,7 +104,7 @@ description: >
 * `kube-controller-manager`, `kube-scheduler`, و `cloud-controller-manager` در اینجا پشتیبانی میشود  **{{< skew currentVersion >}}** و **{{< skew currentVersionAddMinor -1 >}}**
 
 {{< note >}}
-اگر اختلاف نسخه (version skew) بین نمونه‌های `kube-apiserver` در یک HA cluster وجود داشته باشد و این اجزا بتوانند با هر نمونه kube-apiserver در خوشه ارتباط برقرار کنند (مثلاً از طریق یک load balancer)، این موضوع دامنه نسخه‌های مجاز این اجزا را محدود می‌کند.
+اگر اختلاف نسخه (version skew) بین نمونه‌های `kube-apiserver` در یک HA cluster وجود داشته باشد و این اجزا بتوانند با هر نمونه kube-apiserver در کلاستر ارتباط برقرار کنند (مثلاً از طریق یک load balancer)، این موضوع دامنه نسخه‌های مجاز این اجزا را محدود می‌کند.
 {{< /note >}}
 
 مثال:
@@ -108,7 +113,7 @@ description: >
 
 * `kube-controller-manager`، `kube-scheduler` و `cloud-controller-manager` با یک load balancer ارتباط برقرار می‌کنند که می‌تواند درخواست‌ها را به هر نمونه‌ی `kube-apiserver` هدایت کند.
 
- `kube-controller-manager`،`kube-scheduler` و `cloud-controller-manager` در نسخه   **{{< skew currentVersionAddMinor -1 >}}** پشتیبانی می‌شوند (نسخه (**{{< skew currentVersion >}}** پشتیبانی نمی‌شود زیرا جدیدتر از نمونه kube-apiserver در نسخه **{{< skew currentVersionAddMinor -1 >}}** خواهد بود).
+* `kube-controller-manager`،`kube-scheduler` و `cloud-controller-manager` در نسخه   **{{< skew currentVersionAddMinor -1 >}}** پشتیبانی می‌شوند (نسخه (**{{< skew currentVersion >}}** پشتیبانی نمی‌شود زیرا جدیدتر از نمونه kube-apiserver در نسخه **{{< skew currentVersionAddMinor -1 >}}** خواهد بود).
 
 
 ### kubectl
@@ -121,7 +126,7 @@ description: >
 * `kubectl` در نسخه‌های **{{< skew currentVersionAddMinor 1 >}}**، **{{< skew currentVersion >}}** و **{{< skew currentVersionAddMinor -1 >}}**
 
 {{< note >}}
-اگر اختلاف نسخه (version skew) بین نمونه‌های `kube-apiserver` در یک HA cluster وجود داشته باشد، این موضوع نسخه‌های پشتیبانی شده kubectl را محدود می‌کند.
+اگر اختلاف نسخه (version skew) بین نمونه‌های `kube-apiserver` در یک کلاستر HA وجود داشته باشد، این موضوع نسخه‌های پشتیبانی شده kubectl را محدود می‌کند.
 {{< /note >}}
 
 مثال:
@@ -130,10 +135,10 @@ description: >
 * `kubectl` در نسخه‌های **{{< skew currentVersion >}}** و **{{< skew currentVersionAddMinor -1 >}}** پشتیبانی می‌شود
 (نسخه‌های دیگر بیش از یک نسخه فرعی (minor) با یکی از اجزای `kube-apiserver` اختلاف نسخه دارند)
 
-## سفارش ارتقاء مؤلفه پشتیبانی شده
+## ترتیب ارتقاء اجزا پشتیبانی شده
 
 اختلاف نسخه (version skew) پشتیبانی شده بین اجزا تأثیراتی بر ترتیب به‌روزرسانی آن‌ها دارد.
-این بخش ترتیب به‌روزرسانی اجزا را برای انتقال یک خوشه موجود از نسخه **{{< skew currentVersionAddMinor -1 >}}** به نسخه **{{< skew currentVersion >}}** توضیح می‌دهد.
+این بخش ترتیب به‌روزرسانی اجزا را برای انتقال یک کلاستر موجود از نسخه **{{< skew currentVersionAddMinor -1 >}}** به نسخه **{{< skew currentVersion >}}** توضیح می‌دهد.
 
 به طور اختیاری، هنگام آماده‌سازی برای ارتقا، پروژه کوبرنتیز توصیه می‌کند که موارد زیر را انجام دهید تا از بیشترین تعداد اصلاحات برگشتی (regression) و رفع اشکالات در طول فرآیند ارتقا بهره‌مند شوید:
 
@@ -147,10 +152,10 @@ description: >
 
 پیش‌نیازها:
 
-* در یک خوشه تک‌ نمونه ای  (single-instance)، نمونه‌ی موجود `kube-apiserver` دارای نسخه **{{< skew currentVersionAddMinor -1 >}}** است.
-*در یک خوشه HA، تمام نمونه‌های kube-apiserver دارای نسخه **{{< skew currentVersionAddMinor -1 >}}** یا
+* در یک کلاستر تک‌ نمونه ای  (single-instance)، نمونه‌ی موجود `kube-apiserver` دارای نسخه **{{< skew currentVersionAddMinor -1 >}}** است.
+* در یک کلاستر HA، تمام نمونه‌های kube-apiserver دارای نسخه **{{< skew currentVersionAddMinor -1 >}}** یا
 **{{< skew currentVersion >}}** هستند (این موضوع اطمینان می‌دهد که اختلاف نسخه بین قدیمی‌ترین و جدیدترین نمونه‌ی `kube-apiserver` حداکثر یک نسخه‌ی جزئی است).
-*نمونه‌های `kube-controller-manager`، `kube-scheduler` و `cloud-controller-manager` که با این سرور ارتباط دارند، در نسخه **{{< skew currentVersionAddMinor -1 >}}** قرار دارند
+* نمونه‌های `kube-controller-manager`، `kube-scheduler` و `cloud-controller-manager` که با این سرور ارتباط دارند، در نسخه **{{< skew currentVersionAddMinor -1 >}}** قرار دارند
 (این موضوع تضمین می‌کند که نسخه آن‌ها از نسخه فعلی سرور API جدیدتر نباشد و حداکثر یک نسخه جزئی با نسخه جدید سرور API اختلاف داشته باشند)
 * نمونه‌های `kubelet` در تمام نودها در نسخه **{{< skew currentVersionAddMinor -1 >}}** یا **{{< skew currentVersionAddMinor -2 >}}** هستند.
 (یعنی نسخه آن‌ها حداکثر یک یا دو نسخه جزئی پایین‌تر از نسخه جدید سرور API است).
@@ -167,7 +172,7 @@ description: >
 قوانین پروژه برای  [API منسوخ شدن](/docs/reference/using-api/deprecation-policy/) و
 [API دستور العمل های تغیرات در ](https://github.com/kubernetes/community/blob/master/contributors/devel/sig-architecture/api_changes.md)
 لازم است که `kube-apiserver` هنگام ارتقا، حتی در  تک نمونه‌ای، نسخه‌های فرعی را نادیده نگیرد.
-نیازمند این هست که `Kube-apiserver` در نسخه minor رد نشود در هنگام بروزرسانی، حتی در حالت یک خوشه داریم 
+نیازمند این هست که `Kube-apiserver` در نسخه minor رد نشود در هنگام بروزرسانی، حتی در حالت یک کلاستر داریم 
 {{< /note >}}
 
 ### kube-controller-manager, kube-scheduler, and cloud-controller-manager
@@ -175,7 +180,7 @@ description: >
 نیازمندی ها:
 
 * نمونه‌های kube-apiserver که این مولفه (component) با آن‌ها ارتباط برقرار می‌کنند در نسخه {{< skew currentVersion >}} قرار دارند
-در خوشه های HA که این مولفه control plane می‌توانند با هر نمونه ای  از kube-apiserver در خوشه ارتباط برقرار کنند،
+در کلاستر های HA که این مولفه control plane می‌توانند با هر نمونه ای  از kube-apiserver در کلاستر ارتباط برقرار کنند،
 تمام نمونه‌های kube-apiserver باید قبل از ارتقاء این مولفه (component) به‌روزرسانی شوند).
 
 با ارتقا دادن `kube-controller-manager`, `kube-scheduler`, و
@@ -198,11 +203,11 @@ description: >
 {{</ note >}}
 
 
-{{< note >}}
+{{< warning >}}
 
-اجرای یک خوشه با نمونه‌های `kubelet` که به طور مداوم سه نسخه جزئی از `kube-apiserver` عقب‌تر هستند، به این معنی است که آن‌ها باید قبل از ارتقاء control plane به‌روزرسانی شوند.
+اجرای یک کلاستر با نمونه‌های `kubelet` که به طور مداوم سه نسخه جزئی از `kube-apiserver` عقب‌تر هستند، به این معنی است که آن‌ها باید قبل از ارتقاء control plane به‌روزرسانی شوند.
 
-{{</ note >}}
+{{</ warning >}}
 
 ### kube-proxy
 
@@ -214,6 +219,6 @@ description: >
 (یا می‌توان آن‌ها را در نسخه‌های **{{< skew currentVersionAddMinor -1 >}}**، **{{< skew currentVersionAddMinor -2 >}}**، یا **{{< skew currentVersionAddMinor -3 >}}** باقی گذاشت).
 
 
-{{< note >}}
-اجرای یک خوشه با نمونه‌های `kube-proxy` که به‌طور مداوم سه نسخه جزئی از `kube-apiserver` عقب‌تر هستند، به این معنی است که آن‌ها باید قبل از ارتقاء control plane، به‌روزرسانی شوند.
-{{</ note >}}
+{{< warning >}}
+اجرای یک کلاستر با نمونه‌های `kube-proxy` که به‌طور مداوم سه نسخه جزئی از `kube-apiserver` عقب‌تر هستند، به این معنی است که آن‌ها باید قبل از ارتقاء control plane، به‌روزرسانی شوند.
+{{</ warning >}}
